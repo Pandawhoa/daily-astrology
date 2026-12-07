@@ -22,3 +22,20 @@ class WebTests(unittest.TestCase):
     def test_bad_zone(self):
         r=self.client.post("/",data=dict(self.data,report_zone="INVALID"))
         self.assertIn("無法計算".encode(),r.data)
+
+    def test_evidence_links(self):
+        import re
+        r=self.client.post("/",data=self.data)
+        html=r.get_data(as_text=True)
+        links=re.findall(r'href="#event-([^"]+)"',html)
+        self.assertTrue(links)
+        for key in links:
+            self.assertIn('id="event-'+key+'"',html)
+        self.assertIn("行運",html)
+        self.assertIn("代表時間",html)
+        self.assertIn("+0800",html)
+
+    def test_local_time_conversion(self):
+        app=create_app()
+        f=app.jinja_env.filters["local_time"]
+        self.assertEqual(f("2026-12-07T18:00:00+00:00","Asia/Taipei"),"2026-12-08 02:00:00 +0800")
