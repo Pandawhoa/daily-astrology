@@ -8,13 +8,13 @@ from threading import Lock
 from flask import request, session, abort, Response
 
 def install(app, private=None):
-    private=(os.getenv("APP_PRIVATE","0")=="1" or bool(os.getenv("RENDER"))) if private is None else private
+    private=(os.getenv("APP_PRIVATE","0")=="1") if private is None else private
     password=os.getenv("APP_PASSWORD","")
     secret=os.getenv("APP_SECRET_KEY","")
     if private and (len(password)<20 or len(secret)<32):
         raise RuntimeError("Private mode requires APP_PASSWORD >=20 and APP_SECRET_KEY >=32 characters")
     app.config.update(SECRET_KEY=secret or secrets.token_hex(32),SESSION_COOKIE_HTTPONLY=True,
-                      SESSION_COOKIE_SAMESITE="Strict",SESSION_COOKIE_SECURE=private,
+                      SESSION_COOKIE_SAMESITE="Strict",SESSION_COOKIE_SECURE=private or bool(os.getenv('RENDER')),
                       PRIVATE_MODE=private)
     attempts,posts=deque(),deque()
     lock=Lock()
@@ -55,6 +55,6 @@ def install(app, private=None):
     def headers(response):
         response.headers["Content-Security-Policy"]="default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
         response.headers["X-Frame-Options"]="DENY"
-        if private:
+        if private or os.getenv("RENDER"):
             response.headers["Strict-Transport-Security"]="max-age=31536000"
         return response
