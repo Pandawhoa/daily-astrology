@@ -10,9 +10,7 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.8
       - key: APP_PRIVATE
-        value: "1"
-      - key: APP_PASSWORD
-        sync: false
+        value: "0"
       - key: APP_SECRET_KEY
         generateValue: true
       - key: AI_ENABLED
