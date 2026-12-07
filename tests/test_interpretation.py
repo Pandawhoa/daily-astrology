@@ -61,3 +61,18 @@ class InterpretationTests(unittest.TestCase):
             self.assertIn("留意：",p)
             self.assertNotIn("／",p)
         self.assertIn("感受",r["report"]["overall"]["text"])
+
+    def test_no_filler_or_repeated_sentences(self):
+        r=generate([EVENT])["report"]
+        texts=[r["overall"]["text"],r["reflection"]["text"]]+[v["text"] for v in r["domains"].values()]
+        for t in texts:
+            self.assertNotIn("這個主題",t)
+            self.assertNotIn("自主調整的選擇",t)
+        sentences=[line.strip() for t in texts for line in t.splitlines()]
+        self.assertEqual(len(sentences),len(set(sentences)))
+        self.assertIn("意見不合",r["reflection"]["text"])
+    def test_domain_advice_varies_with_planet(self):
+        a=generate([EVENT])["report"]["domains"]["work"]["text"]
+        b=generate([dict(EVENT,transit_id="saturn")])["report"]["domains"]["work"]["text"]
+        self.assertNotEqual(a,b)
+        self.assertIn("期限",b)
