@@ -1,5 +1,6 @@
 """Sampled transit detection; unknown birth time uses minimum sampled strength."""
 from datetime import timedelta
+from functools import lru_cache
 from src.ephemeris import BODIES, signed_delta
 from src.natal_chart import day_bounds, house
 from src.scoring import load
@@ -42,6 +43,17 @@ def motion(engine, body, instant):
     return speed, "stationary" if abs(speed)<0.001 else ("retrograde" if speed<0 else "direct")
 
 def daily_events(engine, chart, day, zone):
+    # Request-local memoization only; never retain natal-derived timestamps across requests.
+    original=engine
+    class LocalEngine:
+        @staticmethod
+        @lru_cache(maxsize=8192)
+        def longitude(body, instant):
+            return original.longitude(body, instant)
+    return _daily_events(LocalEngine(), chart, day, zone)
+
+
+def _daily_events(engine, chart, day, zone):
     start,end=day_bounds(day,zone)
     aspects=load("aspects")["aspects"]
     best={}
@@ -53,8 +65,7 @@ def daily_events(engine, chart, day, zone):
             lon=engine.longitude(t,instant)
             for n,nlons in targets.items():
                 for a in aspects:
-                    strengths=[strength(lon,v,a["angle"],a["orb"]) for v in nlons]
-                    s=min(strengths)
+                    s=min(strength(lon,v,a["angle"],a["orb"]) for v in nlons)
                     # Conservative buffer for half-hour natal sampling, not a rigorous bound.
                     if not known:
                         s=max(0,s-0.25/a["orb"])
