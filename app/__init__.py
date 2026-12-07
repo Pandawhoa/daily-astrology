@@ -6,12 +6,19 @@ from src.daily import daily_report
 from src.ephemeris import AstronomyEngine
 from src.locations import CITIES
 from src.scoring import load
+from src.ai_provider import configured_provider
+from app.security import install
 
 DOMAINS = {"work":"工作事業","finance":"財務資源","relationship":"感情關係","social":"人際溝通","wellbeing":"身心生活"}
 
 def create_app(engine_factory=AstronomyEngine):
     app=Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"]=8192
+    install(app)
+    provider=configured_provider()
+    @app.get('/health')
+    def health():
+        return 'ok'
     @app.after_request
     def privacy(response):
         response.headers["Cache-Control"]="no-store"
@@ -60,12 +67,12 @@ def create_app(engine_factory=AstronomyEngine):
                 fold=values.get("fold","")
                 if fold not in ("","0","1"):
                     raise ValueError("不正確的重複時間選項。")
-                result=daily_report(engine_factory(),local,bzone,lat,lon,target,rzone,fold=int(fold) if fold else None)
+                result=daily_report(engine_factory(),local,bzone,lat,lon,target,rzone,fold=int(fold) if fold else None,provider=provider if values.get('use_ai')=='1' else None)
             except (ValueError,KeyError,ZoneInfoNotFoundError,OverflowError):
                 error="無法計算：請檢查日期、時間、時區及經緯度；如遇日光節約時間重複時刻，請指定第一次或第二次。"
             except Exception:
                 error="計算暫時失敗，請確認本機相依套件已安裝。"
-        return render_template("index.html",cities=CITIES,domains=DOMAINS,result=result,error=error,values=values,today=today)
+        return render_template("index.html",cities=CITIES,domains=DOMAINS,result=result,error=error,values=values,today=today,ai_available=provider is not None)
     return app
 
 if __name__=="__main__":
