@@ -1,6 +1,7 @@
 """Provider-neutral report generation. Numeric scores and evidence are never AI-owned."""
 import json
 from src.scoring import score, load, DOMAINS
+from src.plain_language import focus, guidance, overview
 
 DISCLAIMER = "僅供占星娛樂與自我探索，非科學預測或重大決策依據。"
 PROMPT = """你是臺灣繁體中文占星指南編輯。僅使用輸入的星象規則、分數及生活領域。
@@ -32,12 +33,12 @@ def fallback(context):
     highlights = context["scores"]["highlights"]
     if highlights:
         r = rules[highlights[0]]
-        overall = paragraph("今日可留意"+r["theme"]+"。"+r["interpretation"]+"。",[r["id"]])
+        overall = paragraph(overview(r),[r["id"]])
         def strongest(channel):
             return rules[sorted(contributions,key=lambda v:(-sum(v[channel].values()),v["id"]))[0]["id"]]
         good,bad=strongest("support"),strongest("challenge")
-        action = paragraph(good["support"]+"；"+good["natal_action"]+"。",[good["id"]])
-        caution = paragraph(bad["challenge"]+"；"+bad["aspect_caution"]+"。",[bad["id"]])
+        action = paragraph("試著"+focus(good)[0]+"，並選擇一個今天能完成的小步驟。",[good["id"]])
+        caution = paragraph("留意是否"+focus(bad)[1]+"。遇到重要決定時，先確認實際情況再行動。",[bad["id"]])
         reflection = paragraph("在這個主題中，我有哪些可以自主調整的選擇？",[r["id"]])
     else:
         overall = paragraph("目前沒有可用的有效相位資料，可依實際生活安排今日節奏。")
@@ -52,10 +53,10 @@ def fallback(context):
             good=rules[sorted(rows,key=lambda v:(-v["support"][d],v["id"]))[0]["id"]]
             bad=rules[sorted(rows,key=lambda v:(-v["challenge"][d],v["id"]))[0]["id"]]
             cited=list(dict.fromkeys([good["id"],bad["id"]]))
-            domains[d] = paragraph("可著力於"+good["theme"]+"："+good["support"]+"。另可留意"+bad["theme"]+"："+bad["challenge"]+"；"+bad["aspect_caution"]+"。",cited)
+            domains[d] = paragraph(guidance(good,bad,d),cited)
         else:
             domains[d] = paragraph("此領域沒有足夠的專屬星象依據，可依實際情況安排。")
-    return {"title":"今日星象指南","overall":overall,"domains":domains,"action":action,"caution":caution,"reflection":reflection}
+    return {"title":focus(r)[0] if highlights else "依自己的節奏安排今天","overall":overall,"domains":domains,"action":action,"caution":caution,"reflection":reflection}
 
 def validate(report, context):
     fields = {"title","overall","domains","action","caution","reflection"}
