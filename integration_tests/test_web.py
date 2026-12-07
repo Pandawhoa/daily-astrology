@@ -81,3 +81,17 @@ class WebTests(unittest.TestCase):
         self.assertIn("2026-12-07 ～ 2026-12-13",week)
         self.assertIn("本週提醒",week)
         self.assertIn("前一週",week)
+
+    def test_privacy_notice_and_fresh_query(self):
+        home=self.client.get("/")
+        self.assertIn("安心使用・隱私說明",home.get_data(as_text=True))
+        self.assertIn('autocomplete="off"',home.get_data(as_text=True))
+        result=self.client.post("/",data=self.data)
+        self.assertIn("結束本次查詢・清空頁面資料",result.get_data(as_text=True))
+        self.assertEqual(result.headers["Cache-Control"],"no-store")
+        with self.client.session_transaction() as session:
+            self.assertNotIn("birth_date",session)
+            self.assertNotIn("birth_time",session)
+            self.assertNotIn("city",session)
+        fresh=self.client.get("/").get_data(as_text=True)
+        self.assertNotIn('value="2000-01-01"',fresh)
