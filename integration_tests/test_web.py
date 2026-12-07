@@ -70,3 +70,14 @@ class WebTests(unittest.TestCase):
                 self.assertEqual(asset.data[:4],b"RIFF")
                 self.assertEqual(asset.data[8:12],b"WEBP")
                 asset.close()
+
+    def test_date_navigation_and_week(self):
+        html=self.client.post("/",data=self.data).get_data(as_text=True)
+        self.assertIn("前一日",html)
+        self.assertIn('class="plum-rating"',html)
+        next_day=self.client.post("/",data=dict(self.data,nav="next",view="day")).get_data(as_text=True)
+        self.assertIn('datetime="2026-12-08"',next_day)
+        week=self.client.post("/",data=dict(self.data,nav="week",view="day")).get_data(as_text=True)
+        self.assertIn("2026-12-07 ～ 2026-12-13",week)
+        self.assertIn("本週提醒",week)
+        self.assertIn("前一週",week)
