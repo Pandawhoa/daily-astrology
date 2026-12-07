@@ -49,3 +49,25 @@ class CoreTests(unittest.TestCase):
         events=daily_events(FakeEngine(),chart,date(2026,12,7),"Asia/Taipei")
         self.assertFalse(any(e["natal_id"]=="moon" for e in events))
         self.assertTrue(any(e["natal_id"]=="sun" for e in events))
+
+    def test_exact_crossing_wrap_and_motion(self):
+        from datetime import timedelta, timezone
+        from src.transit import exact_crossings, motion
+        start=datetime(2026,1,1,tzinfo=timezone.utc)
+        class Moving:
+            def longitude(self,body,t):
+                return (359+(t-start).total_seconds()/600)%360
+        hits=exact_crossings(Moving(),"moon",0,0,start,start+timedelta(hours=1))
+        self.assertEqual(len(hits),1)
+        self.assertLess(abs((hits[0]-start).total_seconds()-600),1)
+        self.assertEqual(motion(Moving(),"moon",hits[0])[1],"direct")
+
+    def test_retrograde_and_stationary(self):
+        from datetime import timezone
+        from src.transit import motion
+        start=datetime(2026,1,1,tzinfo=timezone.utc)
+        class Reverse:
+            def longitude(self,body,t):
+                return (- (t-start).total_seconds()/3600)%360
+        self.assertEqual(motion(Reverse(),"mercury",start)[1],"retrograde")
+        self.assertEqual(motion(FakeEngine(),"mercury",start)[1],"stationary")
