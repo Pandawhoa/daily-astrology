@@ -39,3 +39,11 @@ class WebTests(unittest.TestCase):
         app=create_app()
         f=app.jinja_env.filters["local_time"]
         self.assertEqual(f("2026-12-07T18:00:00+00:00","Asia/Taipei"),"2026-12-08 02:00:00 +0800")
+
+    def test_editorial_layout(self):
+        html=self.client.post("/",data=self.data).get_data(as_text=True)
+        self.assertIn('<section class="hero">',html)
+        self.assertIn('<details id="technical">',html)
+        self.assertNotIn('<details id="technical" open',html)
+        self.assertLess(html.index('今日星語'),html.index('整體助力'))
+        self.assertIn('調整出生資訊或運勢日期',html)
