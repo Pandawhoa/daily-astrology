@@ -95,3 +95,8 @@ class WebTests(unittest.TestCase):
             self.assertNotIn("city",session)
         fresh=self.client.get("/").get_data(as_text=True)
         self.assertNotIn('value="2000-01-01"',fresh)
+
+    def test_public_asset_cache_only(self):
+        self.assertEqual(self.client.get("/").headers["Cache-Control"],"no-store")
+        self.assertEqual(self.client.get("/static/art/paper.webp").headers["Cache-Control"],"public, max-age=86400")
+        self.assertEqual(self.client.post("/",data=self.data).headers["Cache-Control"],"no-store")
