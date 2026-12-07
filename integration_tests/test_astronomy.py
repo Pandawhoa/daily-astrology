@@ -34,3 +34,9 @@ class AstronomyIntegrationTests(unittest.TestCase):
                 error=abs(signed_delta(angles[name],expected))
                 print(f"{stamp} {name}: error={error:.6f} deg")
                 self.assertLess(error,0.1,(stamp,name))
+
+    def test_real_unknown_birth(self):
+        r=daily_report(AstronomyEngine(),date(2000,1,1),"Asia/Taipei",None,None,date(2026,12,7),"Asia/Taipei")
+        self.assertFalse(r["scores"]["birth_time_known"])
+        self.assertTrue(r["astronomical_events"])
+        self.assertTrue(all(e["natal_id"] not in ("asc","mc") and e["natal_house"] is None for e in r["astronomical_events"]))
