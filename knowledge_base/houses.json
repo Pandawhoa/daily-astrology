@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-TW",
+  "sources": {
+    "houses": "https://www.astro.com/astrowiki/en/Houses",
+    "system": "https://www.astro.com/astrowiki/en/House_Systems"
+  },
+  "notes": "權重為自訂領域關聯，非吉凶。宮位與星座不視為等義。",
+  "houses": [
+    {
+      "id": 1,
+      "name": "自我與行動",
+      "theme": "自我呈現、起始、個人自主",
+      "action": "主動安排自己的優先事項",
+      "challenge": "避免把所有責任都攬在自己身上",
+      "domain_weights": {
+        "work": 3,
+        "finance": 1,
+        "relationship": 2,
+        "social": 2,
+        "wellbeing": 5
+      },
+      "source_ids": [
+        "houses",
+        "system"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": 2,
+      "name": "資源與價值",
+      "theme": "個人財物、能力、自我價值",
+      "action": "盤點可支配的資源",
+      "challenge": "避免將價值完全等同收入",
+      "domain_weights": {
+        "work": 2,
+        "finance": 5,
+        "relationship": 1,
+        "social": 1,
+        "wellbeing": 3
+      },
+      "source_ids": [
+        "houses",
+        "system"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": 3,
+      "name": "溝通與學習",
+      "theme": "資訊、近距離活動、手足",
+      "action": "確認訊息與學習重點",
+      "challenge": "避免資訊過載",
+      "domain_weights": {
+        "work": 4,
+        "finance": 1,
+        "relationship": 2,
+        "social": 5,
+        "wellbeing": 2
+      },
+      "source_ids": [
+        "houses",
+        "system"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": 4,
+      "name": "家庭與根基",
+      "theme": "居住、家庭、歸屬",
+      "action": "安排家庭交流或休息",
+      "challenge": "留意私人空間與界線",
+      "domain_weights": {
+        "work": 1,
+        "finance": 2,
+        "relationship": 4,
+        "social": 2,
+        "wellbeing": 5
+      },
+      "source_ids": [
+        "houses",
+        "system"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": 5,
+      "name": "創造與樂趣",
+      "theme": "創意、休閒、戀愛、子女",
+      "action": "安排有意義的創作或陪伴",
+      "challenge": "避免因追求刺激而忽視界線",
+      "domain_weights": {
+        "work": 2,
+        "finance": 1,
+        "relationship": 5,
+        "social": 3,
+        "wellbeing": 4
+      },
+      "source_ids": [
+        "houses",
+        "system"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": 6,
+      "name": "日常與責任",
+      "theme": "日常任務、服務、生活習慣",
+      "action": "調整工作流程與休息安排",
+      "challenge": "避免過度負荷",
+      "domain_weights": {
+        "work": 5,
+        "finance": 2,
+        "relationship": 1,
+        "social": 2,
+        "wellbeing": 5
+      },
+      "source_ids": [
+        "houses",
+        "system"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": 7,
+      "name": "伴侶與合作",
+      "theme": "一對一關係、協議",
+      "action": "確認雙方期待與分工",
+      "challenge": "避免未經討論即承諾",
+      "domain_weights": {
+        "work": 3,
+        "finance": 2,
+        "relationship": 5,
+        "social": 5,
+        "wellbeing": 2
+      },
+      "source_ids": [
+        "houses",
+        "system"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": 8,
+      "name": "共享與轉化",
+      "theme": "共同資源、信任、深層改變",
+      "action": "確認共同責任及資源界線",
+      "challenge": "避免將不確定性解讀為危機",
+      "domain_weights": {
+        "work": 2,
+        "finance": 5,
+        "relationship": 4,
+        "social": 2,
+        "wellbeing": 3
+      },
+      "source_ids": [
+        "houses",
+        "system"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": 9,
+      "name": "探索與觀點",
+      "theme": "進修、遠行、信念",
+      "action": "比較不同觀點並安排學習",
+      "challenge": "避免忽略實際條件",
+      "domain_weights": {
+        "work": 4,
+        "finance": 1,
+        "relationship": 1,
+        "social": 3,
+        "wellbeing": 3
+      },
+      "source_ids": [
+        "houses",
+        "system"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": 10,
+      "name": "職涯與成就",
+      "theme": "職業方向、公共角色、目標",
+      "action": "確認職涯任務與責任",
+      "challenge": "避免只以外部成就衡量自己",
+      "domain_weights": {
+        "work": 5,
+        "finance": 3,
+        "relationship": 1,
+        "social": 3,
+        "wellbeing": 2
+      },
+      "source_ids": [
+        "houses",
+        "system"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": 11,
+      "name": "團體與願景",
+      "theme": "朋友、社群、共同目標",
+      "action": "交流資源與共同計畫",
+      "challenge": "避免過度承諾團體事務",
+      "domain_weights": {
+        "work": 3,
+        "finance": 2,
+        "relationship": 2,
+        "social": 5,
+        "wellbeing": 3
+      },
+      "source_ids": [
+        "houses",
+        "system"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": 12,
+      "name": "休息與內在",
+      "theme": "獨處、反思、內在生活",
+      "action": "預留安靜及休息時間",
+      "challenge": "避免把獨處等同孤立",
+      "domain_weights": {
+        "work": 1,
+        "finance": 1,
+        "relationship": 2,
+        "social": 1,
+        "wellbeing": 5
+      },
+      "source_ids": [
+        "houses",
+        "system"
+      ],
+      "review_status": "draft"
+    }
+  ]
+}
