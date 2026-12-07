@@ -1,3 +1,4 @@
 astronomy-engine==2.1.19
 Flask==3.1.2
 tzdata
+gunicorn==23.0.0
