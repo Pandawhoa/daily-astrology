@@ -5,6 +5,7 @@ from flask import Flask, render_template, request
 from src.daily import daily_report
 from src.ephemeris import AstronomyEngine
 from src.locations import CITIES
+from src.scoring import load
 
 DOMAINS = {"work":"工作事業","finance":"財務資源","relationship":"感情關係","social":"人際溝通","wellbeing":"身心生活"}
 
@@ -18,12 +19,22 @@ def create_app(engine_factory=AstronomyEngine):
         response.headers["Referrer-Policy"]="no-referrer"
         return response
 
+    names={p["id"]:p["name"] for p in load("planets")["planets"]}
+    names.update({"asc":"上升點","mc":"天頂"})
+    aspects={a["id"]:a["name"] for a in load("aspects")["aspects"]}
+    @app.template_filter("event_name")
+    def event_name(key):
+        t,n,a=key.split(".")
+        return f"行運{names[t]}・{aspects[a]}・本命{names[n]}"
+    @app.template_filter("local_time")
+    def local_time(stamp,zone):
+        return datetime.fromisoformat(stamp).astimezone(ZoneInfo(zone)).strftime("%Y-%m-%d %H:%M:%S %z")
     @app.route("/",methods=["GET","POST"])
     def index():
         result=None
         error=None
         values=request.form if request.method=="POST" else {}
-        today=date.today().isoformat()
+        today=datetime.now(ZoneInfo('Asia/Taipei')).date().isoformat()
         if request.method=="POST":
             try:
                 birth=date.fromisoformat(values["birth_date"])
