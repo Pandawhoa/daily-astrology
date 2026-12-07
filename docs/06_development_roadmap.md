@@ -5,6 +5,6 @@
 - [x] 500種行運相位及100種 ASC/MC 規則初稿（語意審查待完成）
 - [x] 評分聚合與參數設計初稿及實驗性實作
 - [x] AI 提示詞、輸出格式及結構驗證初步實作（語意驗證及實際 API 尚待完成）
-- [ ] 星曆與核心程式實作（已知時間原型已提交；實際星曆驗證、精確事件及未知時間待完成）
+- [ ] 星曆與核心程式實作（已知時間原型及初步星曆驗證通過；精確事件及未知時間待完成）
 - [ ] 手機優先介面及整合測試
-技術候選：Python、Flask、SQLite、JSON、Swiss Ephemeris、OpenAI 或 Gemini API。均未實作；星曆及第三方授權須先確認。
+技術候選：Python、Flask、SQLite、JSON、Swiss Ephemeris、OpenAI 或 Gemini API。Astronomy Engine 2.1.19 已於測試環境驗證，正式依賴與專案授權仍待確認。
