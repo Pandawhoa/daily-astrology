@@ -53,7 +53,7 @@ def install(app, private=None):
         return {"csrf_token":session["csrf"]}
     @app.after_request
     def headers(response):
-        response.headers["Content-Security-Policy"]="default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
+        response.headers["Content-Security-Policy"]="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
         response.headers["X-Frame-Options"]="DENY"
         if private or os.getenv("RENDER"):
             response.headers["Strict-Transport-Security"]="max-age=31536000"
