@@ -1,8 +1,9 @@
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import math
 from flask import Flask, render_template, request
 from src.daily import daily_report
+from src.weekly import weekly_report, ratings, week_bounds
 from src.ephemeris import AstronomyEngine
 from src.locations import CITIES
 from src.scoring import load
@@ -40,12 +41,23 @@ def create_app(engine_factory=AstronomyEngine):
     def index():
         result=None
         error=None
-        values=request.form if request.method=="POST" else {}
+        values=request.form.to_dict() if request.method=="POST" else {}
         today=datetime.now(ZoneInfo('Asia/Taipei')).date().isoformat()
         if request.method=="POST":
             try:
                 birth=date.fromisoformat(values["birth_date"])
                 target=date.fromisoformat(values["report_date"])
+                rzone=values["report_zone"].strip()
+                today=datetime.now(ZoneInfo(rzone)).date().isoformat()
+                nav=values.get("nav","")
+                weekly=values.get("view")=="week"
+                if nav=="prev": target-=timedelta(days=7 if weekly else 1)
+                elif nav=="next": target+=timedelta(days=7 if weekly else 1)
+                elif nav=="today": target=date.fromisoformat(today); weekly=False
+                elif nav=="week": weekly=True
+                elif nav=="day": weekly=False
+                values["report_date"]=target.isoformat()
+                values["view"]="week" if weekly else "day"
                 if not 1900<=birth.year<=2099 or not 1900<=target.year<=2099 or target<birth:
                     raise ValueError("日期範圍須為1900至2099年，報告日期不得早於出生日期。")
                 known=values.get("unknown")!="1"
@@ -67,7 +79,16 @@ def create_app(engine_factory=AstronomyEngine):
                 fold=values.get("fold","")
                 if fold not in ("","0","1"):
                     raise ValueError("不正確的重複時間選項。")
-                result=daily_report(engine_factory(),local,bzone,lat,lon,target,rzone,fold=int(fold) if fold else None,provider=provider if values.get('use_ai')=='1' else None)
+                args=(engine_factory(),local,bzone,lat,lon,target,rzone)
+                if weekly:
+                    result=weekly_report(*args,fold=int(fold) if fold else None)
+                else:
+                    result=daily_report(*args,fold=int(fold) if fold else None,provider=provider if values.get('use_ai')=='1' and not nav else None)
+                result['ratings']=ratings(result['scores'])
+                step=7 if weekly else 1
+                result['can_prev']=target-timedelta(days=step)>=max(birth,date(1900,1,1))
+                result['can_next']=target+timedelta(days=step)<=date(2099,12,31)
+                result['can_today']=date.fromisoformat(today)>=birth
             except (ValueError,KeyError,ZoneInfoNotFoundError,OverflowError):
                 error="無法計算：請檢查日期、時間、時區及經緯度；如遇日光節約時間重複時刻，請指定第一次或第二次。"
             except Exception:
