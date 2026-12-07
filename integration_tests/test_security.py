@@ -62,3 +62,30 @@ class ProviderTests(unittest.TestCase):
         p=OpenAIProvider("dummy",transport=lambda *_:self.fail("network called"))
         with self.assertRaises(ValueError):
             p("x","a"*48001)
+
+class PublicRenderTests(unittest.TestCase):
+    def setUp(self):
+        self.env=patch.dict(os.environ,{"RENDER":"true","APP_PRIVATE":"0","APP_PASSWORD":"","APP_SECRET_KEY":"","AI_ENABLED":"1","OPENAI_API_KEY":"dummy"},clear=False)
+        self.env.start()
+        self.addCleanup(self.env.stop)
+        self.app=create_app()
+        self.client=self.app.test_client()
+    def test_public_home_and_headers(self):
+        r=self.client.get("/",base_url="https://localhost")
+        self.assertEqual(r.status_code,200)
+        self.assertNotIn("WWW-Authenticate",r.headers)
+        self.assertIn("Secure",r.headers["Set-Cookie"])
+        self.assertIn("Strict-Transport-Security",r.headers)
+        self.assertNotIn('name="use_ai"',r.get_data(as_text=True))
+    def test_public_cannot_force_ai(self):
+        data={"birth_date":"2000-01-01","birth_time":"12:00","city":"taipei","report_date":"2026-12-07","report_zone":"Asia/Taipei","use_ai":"1"}
+        with patch("app.daily_report") as report:
+            report.side_effect=ValueError("synthetic")
+            r=self.client.post("/",data=data,base_url="https://localhost")
+            self.assertEqual(r.status_code,200)
+            report.assert_called_once()
+            self.assertIsNone(report.call_args.kwargs["provider"])
+    def test_public_rate_limit(self):
+        for _ in range(12):
+            self.assertEqual(self.client.post("/").status_code,200)
+        self.assertEqual(self.client.post("/").status_code,429)
