@@ -2,7 +2,7 @@
 
 結合本命星盤、每日行運、占星規則與生成式 AI 的手機優先工具。僅供娛樂與自我探索，非科學預測。
 
-目前版本：0.1.8（未知出生時間及相位細化原型）。
+目前版本：0.2.0（本機網頁 MVP，HTTP 整合測試通過）。
 
 ## 文件
 - [產品需求](docs/01_requirements.md)
@@ -14,4 +14,4 @@
 - [參考資料](docs/07_references.md)
 - [協作規範](AGENTS.md)
 
-已建立[十大行星知識庫](knowledge_base/planets.json)與[研究紀錄](docs/08_planet_knowledge.md)。已新增宮位、星座、相位知識庫及[映射研究紀錄](docs/09_foundation_knowledge.md)。已新增[行運規則設計](docs/10_transit_rules.md)及600種規則。已建立實驗性評分模組。已建立不綁定服務商的解讀模組及備援模板。已建立星曆介面與逐時行運整合原型。已完成[初步星曆與 CI 驗證](docs/11_validation.md)。已新增未知出生時間及相位細化原型。下一階段：出生城市資料及手機介面。公開儲存庫不存放真實個資或金鑰。授權尚待確認。
+已建立[十大行星知識庫](knowledge_base/planets.json)與[研究紀錄](docs/08_planet_knowledge.md)。已新增宮位、星座、相位知識庫及[映射研究紀錄](docs/09_foundation_knowledge.md)。已新增[行運規則設計](docs/10_transit_rules.md)及600種規則。已建立實驗性評分模組。已建立不綁定服務商的解讀模組及備援模板。已建立星曆介面與逐時行運整合原型。已完成[初步星曆與 CI 驗證](docs/11_validation.md)。已新增未知出生時間及相位細化原型。已建立本機手機優先網頁 MVP，見 [啟動說明](app/README.md)。下一階段：實機驗收、城市資料查核及解讀品質改善。公開儲存庫不存放真實個資或金鑰。授權尚待確認。
