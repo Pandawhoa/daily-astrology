@@ -22,7 +22,10 @@ def create_app(engine_factory=AstronomyEngine):
         return 'ok'
     @app.after_request
     def privacy(response):
-        response.headers["Cache-Control"]="no-store"
+        if request.endpoint=="static" and not app.config["PRIVATE_MODE"] and response.status_code in (200,304):
+            response.headers["Cache-Control"]="public, max-age=86400"
+        else:
+            response.headers["Cache-Control"]="no-store"
         response.headers["X-Content-Type-Options"]="nosniff"
         response.headers["Referrer-Policy"]="no-referrer"
         return response
