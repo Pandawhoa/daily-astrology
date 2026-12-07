@@ -1,0 +1,92 @@
+{
+  "version": "0.1.0",
+  "status": "experimental",
+  "domain_blend": {
+    "transit": 0.35,
+    "natal": 0.35,
+    "natal_house": 0.2,
+    "transit_house": 0.1
+  },
+  "layer_weight": {
+    "daily": 1,
+    "near": 0.85,
+    "long": 0.5
+  },
+  "natal_weight": {
+    "sun": 1,
+    "moon": 1,
+    "mercury": 0.85,
+    "venus": 0.85,
+    "mars": 0.85,
+    "jupiter": 0.7,
+    "saturn": 0.7,
+    "uranus": 0.5,
+    "neptune": 0.5,
+    "pluto": 0.5,
+    "asc": 1,
+    "mc": 1
+  },
+  "angle_domains": {
+    "asc": {
+      "work": 3,
+      "finance": 1,
+      "relationship": 2,
+      "social": 3,
+      "wellbeing": 5
+    },
+    "mc": {
+      "work": 5,
+      "finance": 3,
+      "relationship": 1,
+      "social": 3,
+      "wellbeing": 2
+    }
+  },
+  "aspect_channels": {
+    "conjunction": [
+      0.65,
+      0.65
+    ],
+    "sextile": [
+      0.75,
+      0.25
+    ],
+    "square": [
+      0.35,
+      0.9
+    ],
+    "trine": [
+      0.9,
+      0.2
+    ],
+    "opposition": [
+      0.4,
+      0.85
+    ]
+  },
+  "pair_aspect_overrides": {
+    "saturn.sun.conjunction": [
+      0.55,
+      0.85
+    ],
+    "saturn.moon.conjunction": [
+      0.45,
+      0.85
+    ],
+    "venus.moon.conjunction": [
+      0.85,
+      0.35
+    ],
+    "jupiter.sun.conjunction": [
+      0.9,
+      0.5
+    ],
+    "mars.moon.square": [
+      0.3,
+      0.95
+    ]
+  },
+  "saturation_k": 1.5,
+  "max_events_per_layer": 3,
+  "highlight_count": 3
+}
