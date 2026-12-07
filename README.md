@@ -2,7 +2,7 @@
 
 結合本命星盤、每日行運、占星規則與生成式 AI 的手機優先工具。僅供娛樂與自我探索，非科學預測。
 
-目前版本：0.1.4（實驗性評分模組，尚無可執行應用）。
+目前版本：0.1.5（評分及解讀模組初稿，尚無完整應用）。
 
 ## 文件
 - [產品需求](docs/01_requirements.md)
@@ -14,4 +14,4 @@
 - [參考資料](docs/07_references.md)
 - [協作規範](AGENTS.md)
 
-已建立[十大行星知識庫](knowledge_base/planets.json)與[研究紀錄](docs/08_planet_knowledge.md)。已新增宮位、星座、相位知識庫及[映射研究紀錄](docs/09_foundation_knowledge.md)。已新增[行運規則設計](docs/10_transit_rules.md)及600種規則。已建立實驗性評分模組。下一階段：AI 解讀及輸出驗證。公開儲存庫不存放真實個資或金鑰。授權尚待確認。
+已建立[十大行星知識庫](knowledge_base/planets.json)與[研究紀錄](docs/08_planet_knowledge.md)。已新增宮位、星座、相位知識庫及[映射研究紀錄](docs/09_foundation_knowledge.md)。已新增[行運規則設計](docs/10_transit_rules.md)及600種規則。已建立實驗性評分模組。已建立不綁定服務商的解讀模組及備援模板。下一階段：星曆與核心程式實作。公開儲存庫不存放真實個資或金鑰。授權尚待確認。
