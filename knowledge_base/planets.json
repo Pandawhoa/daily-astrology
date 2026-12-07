@@ -1,0 +1,387 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-TW",
+  "framework": "modern_western_tropical",
+  "sources": {
+    "planet": {
+      "url": "https://www.astro.com/astrowiki/en/Planets",
+      "scope": "占星天體分類"
+    },
+    "transit": {
+      "url": "https://www.astro.com/astrowiki/en/Transit",
+      "scope": "行運象徵及時間尺度"
+    },
+    "retrograde": {
+      "url": "https://www.astro.com/astrowiki/en/Retrograde",
+      "scope": "逆行及重複行運"
+    },
+    "motion": {
+      "url": "https://www.astro.com/astrowiki/en/Planetary_Motion",
+      "scope": "實際速度須由星曆計算"
+    }
+  },
+  "notes": "象徵為占星慣例的整理；助力、挑戰、行動及權重為本專案自訂初稿，不代表科學預測。逆行不自動扣分。",
+  "planets": [
+    {
+      "id": "sun",
+      "name": "太陽",
+      "kind": "luminary",
+      "layer": "near",
+      "traditional_rulership": [
+        "獅子"
+      ],
+      "modern_rulership": [
+        "獅子"
+      ],
+      "domain_weights": {
+        "work": 5,
+        "finance": 3,
+        "relationship": 3,
+        "social": 3,
+        "wellbeing": 3
+      },
+      "theme": "自我、意志、目標",
+      "natal": "辨識個人認同與自我表達的象徵",
+      "transit": "凸顯當前目標與角色",
+      "support": "清楚表達、承擔責任",
+      "challenge": "過度自我要求、忽略他人",
+      "action": "選一項優先目標並確認資源",
+      "retrograde": {
+        "applicable": false,
+        "interpretation": null
+      },
+      "source_ids": [
+        "planet",
+        "transit",
+        "motion"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "moon",
+      "name": "月亮",
+      "kind": "luminary",
+      "layer": "daily",
+      "traditional_rulership": [
+        "巨蟹"
+      ],
+      "modern_rulership": [
+        "巨蟹"
+      ],
+      "domain_weights": {
+        "work": 2,
+        "finance": 1,
+        "relationship": 5,
+        "social": 3,
+        "wellbeing": 5
+      },
+      "theme": "情緒、習慣、安全感",
+      "natal": "辨識情感需求及習慣反應",
+      "transit": "短期感受與日常節奏",
+      "support": "覺察需求、照顧與連結",
+      "challenge": "反應急促、需求未表達",
+      "action": "留意休息與當下感受",
+      "retrograde": {
+        "applicable": false,
+        "interpretation": null
+      },
+      "source_ids": [
+        "planet",
+        "transit",
+        "motion"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "mercury",
+      "name": "水星",
+      "kind": "planet",
+      "layer": "near",
+      "traditional_rulership": [
+        "雙子",
+        "處女"
+      ],
+      "modern_rulership": [
+        "雙子",
+        "處女"
+      ],
+      "domain_weights": {
+        "work": 5,
+        "finance": 3,
+        "relationship": 3,
+        "social": 5,
+        "wellbeing": 2
+      },
+      "theme": "思考、資訊、溝通",
+      "natal": "辨識理解及表達方式",
+      "transit": "資訊交換與思考主題",
+      "support": "查核、學習、清晰交流",
+      "challenge": "誤解、分心、過度分析",
+      "action": "確認訊息與共同理解",
+      "retrograde": {
+        "applicable": true,
+        "interpretation": "重新檢視資訊、文件及溝通，不預言故障"
+      },
+      "source_ids": [
+        "planet",
+        "transit",
+        "retrograde",
+        "motion"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "venus",
+      "name": "金星",
+      "kind": "planet",
+      "layer": "near",
+      "traditional_rulership": [
+        "金牛",
+        "天秤"
+      ],
+      "modern_rulership": [
+        "金牛",
+        "天秤"
+      ],
+      "domain_weights": {
+        "work": 2,
+        "finance": 5,
+        "relationship": 5,
+        "social": 5,
+        "wellbeing": 3
+      },
+      "theme": "關係、價值、美感",
+      "natal": "辨識偏好與建立關係的方式",
+      "transit": "關係互動及價值選擇",
+      "support": "協調、欣賞、互惠",
+      "challenge": "討好、逃避分歧、過度消費",
+      "action": "釐清喜好與界線",
+      "retrograde": {
+        "applicable": true,
+        "interpretation": "重新檢視關係期待與價值取捨"
+      },
+      "source_ids": [
+        "planet",
+        "transit",
+        "retrograde",
+        "motion"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "mars",
+      "name": "火星",
+      "kind": "planet",
+      "layer": "near",
+      "traditional_rulership": [
+        "牡羊",
+        "天蠍"
+      ],
+      "modern_rulership": [
+        "牡羊"
+      ],
+      "domain_weights": {
+        "work": 5,
+        "finance": 2,
+        "relationship": 3,
+        "social": 3,
+        "wellbeing": 4
+      },
+      "theme": "行動、意志、競爭",
+      "natal": "辨識主動行動及處理衝突方式",
+      "transit": "行動動機與執行節奏",
+      "support": "主動、勇氣、果斷",
+      "challenge": "急躁、對抗、過度用力",
+      "action": "選擇可完成的行動並預留緩衝",
+      "retrograde": {
+        "applicable": true,
+        "interpretation": "檢視行動策略、動機與精力分配"
+      },
+      "source_ids": [
+        "planet",
+        "transit",
+        "retrograde",
+        "motion"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "jupiter",
+      "name": "木星",
+      "kind": "planet",
+      "layer": "long",
+      "traditional_rulership": [
+        "射手",
+        "雙魚"
+      ],
+      "modern_rulership": [
+        "射手"
+      ],
+      "domain_weights": {
+        "work": 5,
+        "finance": 4,
+        "relationship": 3,
+        "social": 4,
+        "wellbeing": 3
+      },
+      "theme": "成長、信念、拓展",
+      "natal": "辨識學習及追求意義的方向",
+      "transit": "拓展視野及機會主題",
+      "support": "探索、學習、寬容",
+      "challenge": "過度樂觀、承諾過多",
+      "action": "評估機會與實際承擔能力",
+      "retrograde": {
+        "applicable": true,
+        "interpretation": "重新評估成長方向及信念"
+      },
+      "source_ids": [
+        "planet",
+        "transit",
+        "retrograde",
+        "motion"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "saturn",
+      "name": "土星",
+      "kind": "planet",
+      "layer": "long",
+      "traditional_rulership": [
+        "摩羯",
+        "水瓶"
+      ],
+      "modern_rulership": [
+        "摩羯"
+      ],
+      "domain_weights": {
+        "work": 5,
+        "finance": 4,
+        "relationship": 3,
+        "social": 2,
+        "wellbeing": 4
+      },
+      "theme": "責任、界線、紀律",
+      "natal": "辨識責任感及建立結構的方式",
+      "transit": "限制、承諾及長期建設",
+      "support": "耐心、規劃、持續投入",
+      "challenge": "僵化、壓力、過度自責",
+      "action": "拆解任務並釐清責任界線",
+      "retrograde": {
+        "applicable": true,
+        "interpretation": "重新檢視既有責任、承諾與制度"
+      },
+      "source_ids": [
+        "planet",
+        "transit",
+        "retrograde",
+        "motion"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "uranus",
+      "name": "天王星",
+      "kind": "planet",
+      "layer": "long",
+      "traditional_rulership": [],
+      "modern_rulership": [
+        "水瓶"
+      ],
+      "domain_weights": {
+        "work": 4,
+        "finance": 3,
+        "relationship": 3,
+        "social": 4,
+        "wellbeing": 3
+      },
+      "theme": "自由、創新、變革",
+      "natal": "辨識自主及突破慣例的需求",
+      "transit": "長期改變與替代方案",
+      "support": "創意、彈性、獨立思考",
+      "challenge": "反覆變動、為反對而反對",
+      "action": "小規模試驗新做法並保留退路",
+      "retrograde": {
+        "applicable": true,
+        "interpretation": "反思自由需求及既有改變"
+      },
+      "source_ids": [
+        "planet",
+        "transit",
+        "retrograde",
+        "motion"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "neptune",
+      "name": "海王星",
+      "kind": "planet",
+      "layer": "long",
+      "traditional_rulership": [],
+      "modern_rulership": [
+        "雙魚"
+      ],
+      "domain_weights": {
+        "work": 2,
+        "finance": 2,
+        "relationship": 4,
+        "social": 3,
+        "wellbeing": 5
+      },
+      "theme": "想像、理想、感受",
+      "natal": "辨識想像與理想化的傾向",
+      "transit": "長期理想、創意及模糊界線",
+      "support": "同理、創造、想像",
+      "challenge": "理想化、資訊不明、界線模糊",
+      "action": "區分感受與可驗證事實",
+      "retrograde": {
+        "applicable": true,
+        "interpretation": "重新檢視理想與現實的差距"
+      },
+      "source_ids": [
+        "planet",
+        "transit",
+        "retrograde",
+        "motion"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "pluto",
+      "name": "冥王星",
+      "kind": "dwarf_planet",
+      "layer": "long",
+      "traditional_rulership": [],
+      "modern_rulership": [
+        "天蠍"
+      ],
+      "domain_weights": {
+        "work": 4,
+        "finance": 3,
+        "relationship": 4,
+        "social": 2,
+        "wellbeing": 4
+      },
+      "theme": "深層轉化、權力、控制",
+      "natal": "辨識權力與深層改變的象徵",
+      "transit": "長期轉型及控制議題",
+      "support": "反思、更新、建立自主性",
+      "challenge": "執著、控制、非黑即白",
+      "action": "辨識可掌握與不可掌握之事",
+      "retrograde": {
+        "applicable": true,
+        "interpretation": "重新檢視控制需求與長期轉型"
+      },
+      "source_ids": [
+        "planet",
+        "transit",
+        "retrograde",
+        "motion"
+      ],
+      "review_status": "draft"
+    }
+  ]
+}
