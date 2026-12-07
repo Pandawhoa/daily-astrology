@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "overall",
+    "domains",
+    "action",
+    "caution",
+    "reflection"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "overall": {
+      "$ref": "#/$defs/paragraph"
+    },
+    "domains": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work",
+        "finance",
+        "relationship",
+        "social",
+        "wellbeing"
+      ],
+      "properties": {
+        "work": {
+          "$ref": "#/$defs/paragraph"
+        },
+        "finance": {
+          "$ref": "#/$defs/paragraph"
+        },
+        "relationship": {
+          "$ref": "#/$defs/paragraph"
+        },
+        "social": {
+          "$ref": "#/$defs/paragraph"
+        },
+        "wellbeing": {
+          "$ref": "#/$defs/paragraph"
+        }
+      }
+    },
+    "action": {
+      "$ref": "#/$defs/paragraph"
+    },
+    "caution": {
+      "$ref": "#/$defs/paragraph"
+    },
+    "reflection": {
+      "$ref": "#/$defs/paragraph"
+    }
+  },
+  "$defs": {
+    "paragraph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "event_ids"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "event_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
