@@ -57,8 +57,9 @@ class InterpretationTests(unittest.TestCase):
         paragraphs=[v["text"] for v in r["report"]["domains"].values()]
         self.assertEqual(len(set(paragraphs)),5)
         for p in paragraphs:
-            self.assertIn("適合：",p)
-            self.assertIn("留意：",p)
+            self.assertNotIn("適合：",p)
+            self.assertNotIn("留意：",p)
+            self.assertGreater(len(p),35)
             self.assertNotIn("／",p)
         self.assertIn("感受",r["report"]["overall"]["text"])
 
