@@ -14,10 +14,13 @@ def prepare(events, *, birth_time_known=True):
     scores = score(events, birth_time_known=birth_time_known)
     rules = {r["id"]:r for name in ("transit_rules","angle_rules") for r in load(name)["rules"]}
     evidence = [rules[k] for k in scores["selected_event_ids"]]
-    # Domain relevance uses the existing planet and angle weights, not a new score.
-    planets = {p["id"]:p["domain_weights"] for p in load("planets")["planets"]}
-    planets.update(load("scoring_config")["angle_domains"])
-    allowed = {d:[r["id"] for r in evidence if max(planets[r["transit_id"]][d],planets[r["natal_id"]][d])>=4] for d in DOMAINS}
+    # Rank citations using the actual pre-saturation contributions, including houses.
+    contributions=scores["contributions"]
+    allowed={}
+    for d in DOMAINS:
+        ranked=sorted(contributions,key=lambda r:(-(r["support"][d]+r["challenge"][d]),r["id"]))
+        allowed[d]=[r["id"] for r in ranked if r["support"][d]+r["challenge"][d]>0]
+
     return {"scores":scores,"evidence":evidence,"domain_allowed":allowed}
 
 def paragraph(text, ids=()):
@@ -25,12 +28,16 @@ def paragraph(text, ids=()):
 
 def fallback(context):
     rules = {r["id"]:r for r in context["evidence"]}
+    contributions=context["scores"]["contributions"]
     highlights = context["scores"]["highlights"]
     if highlights:
         r = rules[highlights[0]]
         overall = paragraph("今日可留意"+r["theme"]+"。"+r["interpretation"]+"。",[r["id"]])
-        action = paragraph(r["support"]+"；"+r["natal_action"]+"。",[r["id"]])
-        caution = paragraph(r["challenge"]+"；"+r["aspect_caution"]+"。",[r["id"]])
+        def strongest(channel):
+            return rules[sorted(contributions,key=lambda v:(-sum(v[channel].values()),v["id"]))[0]["id"]]
+        good,bad=strongest("support"),strongest("challenge")
+        action = paragraph(good["support"]+"；"+good["natal_action"]+"。",[good["id"]])
+        caution = paragraph(bad["challenge"]+"；"+bad["aspect_caution"]+"。",[bad["id"]])
         reflection = paragraph("在這個主題中，我有哪些可以自主調整的選擇？",[r["id"]])
     else:
         overall = paragraph("目前沒有可用的有效相位資料，可依實際生活安排今日節奏。")
@@ -41,8 +48,11 @@ def fallback(context):
     for d in DOMAINS:
         ids = context["domain_allowed"][d]
         if ids:
-            r = rules[ids[0]]
-            domains[d] = paragraph(r["theme"]+"："+r["support"]+"；"+r["aspect_caution"]+"。",[r["id"]])
+            rows=[v for v in contributions if v["id"] in ids]
+            good=rules[sorted(rows,key=lambda v:(-v["support"][d],v["id"]))[0]["id"]]
+            bad=rules[sorted(rows,key=lambda v:(-v["challenge"][d],v["id"]))[0]["id"]]
+            cited=list(dict.fromkeys([good["id"],bad["id"]]))
+            domains[d] = paragraph("可著力於"+good["theme"]+"："+good["support"]+"。另可留意"+bad["theme"]+"："+bad["challenge"]+"；"+bad["aspect_caution"]+"。",cited)
         else:
             domains[d] = paragraph("此領域沒有足夠的專屬星象依據，可依實際情況安排。")
     return {"title":"今日星象指南","overall":overall,"domains":domains,"action":action,"caution":caution,"reflection":reflection}
