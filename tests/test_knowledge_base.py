@@ -52,5 +52,21 @@ class FoundationKnowledgeTests(unittest.TestCase):
         rows = self.load("aspects")["aspects"]
         self.assertEqual([(a["angle"], a["orb"]) for a in rows], [(0,3),(60,2),(90,3),(120,3),(180,3)])
 
+
+    def test_transit_rules(self):
+        planets = {p["id"] for p in self.load("planets")["planets"]}
+        aspects = {a["id"] for a in self.load("aspects")["aspects"]}
+        for name, targets in (("transit_rules", planets), ("angle_rules", {"asc", "mc"})):
+            rules = self.load(name)["rules"]
+            expected = {f"{t}.{n}.{a}" for t in planets for n in targets for a in aspects}
+            self.assertEqual(len(rules), len(expected))
+            self.assertEqual({r["id"] for r in rules}, expected)
+            for r in rules:
+                self.assertEqual(r["id"], f'{r["transit_id"]}.{r["natal_id"]}.{r["aspect_id"]}')
+                self.assertIn(r["composition"], {"generic", "pair_override"})
+                for key in ("theme", "interpretation", "support", "challenge", "aspect_action", "aspect_caution", "natal_action"):
+                    self.assertTrue(r[key].strip())
+                self.assertEqual(r["scoring_status"], "pending")
+
 if __name__ == "__main__":
     unittest.main()
