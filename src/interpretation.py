@@ -1,13 +1,13 @@
 """Provider-neutral report generation. Numeric scores and evidence are never AI-owned."""
 import json
 from src.scoring import score, load, DOMAINS
-from src.plain_language import focus, guidance, overview
+from src.plain_language import focus, guidance, overview, reminder
 
 DISCLAIMER = "僅供占星娛樂與自我探索，非科學預測或重大決策依據。"
 PROMPT = """你是臺灣繁體中文占星指南編輯。僅使用輸入的星象規則、分數及生活領域。
 不要自行計算或補造星象，不宣稱必然發生的事件，不提供醫療或投資決策。
 每段含非空文字 text 及 event_ids；只能引用該段允許的識別碼。
-沒有有效依據時只提供一般反思，event_ids 為空。不要重寫分數。
+沒有有效依據時只提供一般反思，event_ids 為空。不要重寫分數。避免抽象填充句及重複內容；reflection 改為具體的一句今日提醒。
 回傳純 JSON，欄位為 title、overall、domains（五領域）、action、caution、reflection。
 title 為字串，其餘各段為 text 與 event_ids 物件。"""
 
@@ -39,12 +39,12 @@ def fallback(context):
         good,bad=strongest("support"),strongest("challenge")
         action = paragraph("試著"+focus(good)[0]+"，並選擇一個今天能完成的小步驟。",[good["id"]])
         caution = paragraph("留意是否"+focus(bad)[1]+"。遇到重要決定時，先確認實際情況再行動。",[bad["id"]])
-        reflection = paragraph("在這個主題中，我有哪些可以自主調整的選擇？",[r["id"]])
+        reflection = paragraph(reminder(bad),[bad["id"]])
     else:
         overall = paragraph("目前沒有可用的有效相位資料，可依實際生活安排今日節奏。")
         action = paragraph("選擇一件可完成的小事。")
         caution = paragraph("不要將資料不足解讀為壞運。")
-        reflection = paragraph("今天最需要照顧的是什麼？")
+        reflection = paragraph("沒有足夠星象資料，不必勉強從中找出特別的提醒。")
     domains = {}
     for d in DOMAINS:
         ids = context["domain_allowed"][d]
