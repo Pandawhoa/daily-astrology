@@ -12,3 +12,6 @@
 
 ## v0.2.0 網頁 MVP
 Run #27（https://github.com/Pandawhoa/daily-astrology/actions/runs/47759669378）：27項單元及7項整合測試通過。四項網頁測試為首頁、已知出生時間、未知出生時間、無效時區；使用 Flask test client，不是實際瀏覽器或手機視覺測試。
+
+## v0.2.3
+Run #53 https://github.com/Pandawhoa/daily-astrology/actions/runs/47761506784 日誌確認29項單元、16項整合測試通過。未實測 Render 或真實 API。
