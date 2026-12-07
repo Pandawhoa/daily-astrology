@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-TW",
+  "sources": {
+    "orb": "https://www.astro.com/astrowiki/en/Orbis",
+    "intro": "https://www.astro.com/astrology/in_intro_e.htm"
+  },
+  "notes": "容許度沿用專案規格；象徵須結合行星組合，不直接判定吉凶。",
+  "aspects": [
+    {
+      "id": "conjunction",
+      "name": "合相",
+      "angle": 0,
+      "orb": 3,
+      "theme": "集中與強化",
+      "support": "整合共同主題",
+      "challenge": "過度集中",
+      "source_ids": [
+        "orb",
+        "intro"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "sextile",
+      "name": "六分相",
+      "angle": 60,
+      "orb": 2,
+      "theme": "可探索的配合",
+      "support": "主動嘗試合作",
+      "challenge": "機會未必自動實現",
+      "source_ids": [
+        "orb",
+        "intro"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "square",
+      "name": "四分相",
+      "angle": 90,
+      "orb": 3,
+      "theme": "摩擦與調整",
+      "support": "辨識阻礙並改善",
+      "challenge": "需求衝突",
+      "source_ids": [
+        "orb",
+        "intro"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "trine",
+      "name": "三分相",
+      "angle": 120,
+      "orb": 3,
+      "theme": "順暢與連結",
+      "support": "運用既有資源",
+      "challenge": "過度依賴慣性",
+      "source_ids": [
+        "orb",
+        "intro"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "opposition",
+      "name": "對分相",
+      "angle": 180,
+      "orb": 3,
+      "theme": "對照與平衡",
+      "support": "釐清雙方需求",
+      "challenge": "兩端拉扯",
+      "source_ids": [
+        "orb",
+        "intro"
+      ],
+      "review_status": "draft"
+    }
+  ]
+}
