@@ -69,4 +69,4 @@ def score(events, *, birth_time_known=True):
     return {"version":cfg["version"], "status":"ok" if selected else "no_events",
             "birth_time_known":birth_time_known, "domains":result, "overall":overall,
             "highlights":[r["id"] for r in selected[:cfg["highlight_count"]]],
-            "selected_event_ids":[r["id"] for r in selected], "eligible_count":len(rows)}
+            "selected_event_ids":[r["id"] for r in selected], "eligible_count":len(rows), "contributions":selected}
