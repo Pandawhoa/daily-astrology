@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": "0.1.0",
+  "status": "draft",
+  "locale": "zh-TW",
+  "sources": {
+    "elements": "https://www.astro.com/astrology/in_elements_s.htm?lang=e",
+    "mode": "https://www.astro.com/astrowiki/en/Mode"
+  },
+  "notes": "星座只修飾表達方式，不直接加減分；守護星沿用既有專案設定，待專文審查。",
+  "signs": [
+    {
+      "id": "aries",
+      "name": "牡羊",
+      "index": 0,
+      "start_degree": 0,
+      "end_degree_exclusive": 30,
+      "element": "fire",
+      "modality": "cardinal",
+      "traditional_ruler": "mars",
+      "modern_ruler": "mars",
+      "support": "主動、直接",
+      "challenge": "急於行動",
+      "source_ids": [
+        "elements",
+        "mode"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "taurus",
+      "name": "金牛",
+      "index": 1,
+      "start_degree": 30,
+      "end_degree_exclusive": 60,
+      "element": "earth",
+      "modality": "fixed",
+      "traditional_ruler": "venus",
+      "modern_ruler": "venus",
+      "support": "穩定、務實",
+      "challenge": "抗拒調整",
+      "source_ids": [
+        "elements",
+        "mode"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "gemini",
+      "name": "雙子",
+      "index": 2,
+      "start_degree": 60,
+      "end_degree_exclusive": 90,
+      "element": "air",
+      "modality": "mutable",
+      "traditional_ruler": "mercury",
+      "modern_ruler": "mercury",
+      "support": "交流、探索",
+      "challenge": "分散注意力",
+      "source_ids": [
+        "elements",
+        "mode"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "cancer",
+      "name": "巨蟹",
+      "index": 3,
+      "start_degree": 90,
+      "end_degree_exclusive": 120,
+      "element": "water",
+      "modality": "cardinal",
+      "traditional_ruler": "moon",
+      "modern_ruler": "moon",
+      "support": "照顧、連結",
+      "challenge": "過度防衛",
+      "source_ids": [
+        "elements",
+        "mode"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "leo",
+      "name": "獅子",
+      "index": 4,
+      "start_degree": 120,
+      "end_degree_exclusive": 150,
+      "element": "fire",
+      "modality": "fixed",
+      "traditional_ruler": "sun",
+      "modern_ruler": "sun",
+      "support": "創造、表達",
+      "challenge": "過度求認同",
+      "source_ids": [
+        "elements",
+        "mode"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "virgo",
+      "name": "處女",
+      "index": 5,
+      "start_degree": 150,
+      "end_degree_exclusive": 180,
+      "element": "earth",
+      "modality": "mutable",
+      "traditional_ruler": "mercury",
+      "modern_ruler": "mercury",
+      "support": "分析、改善",
+      "challenge": "過度挑剔",
+      "source_ids": [
+        "elements",
+        "mode"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "libra",
+      "name": "天秤",
+      "index": 6,
+      "start_degree": 180,
+      "end_degree_exclusive": 210,
+      "element": "air",
+      "modality": "cardinal",
+      "traditional_ruler": "venus",
+      "modern_ruler": "venus",
+      "support": "協調、平衡",
+      "challenge": "難以取捨",
+      "source_ids": [
+        "elements",
+        "mode"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "scorpio",
+      "name": "天蠍",
+      "index": 7,
+      "start_degree": 210,
+      "end_degree_exclusive": 240,
+      "element": "water",
+      "modality": "fixed",
+      "traditional_ruler": "mars",
+      "modern_ruler": "pluto",
+      "support": "深入、專注",
+      "challenge": "過度控制",
+      "source_ids": [
+        "elements",
+        "mode"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "sagittarius",
+      "name": "射手",
+      "index": 8,
+      "start_degree": 240,
+      "end_degree_exclusive": 270,
+      "element": "fire",
+      "modality": "mutable",
+      "traditional_ruler": "jupiter",
+      "modern_ruler": "jupiter",
+      "support": "探索、拓展",
+      "challenge": "忽略細節",
+      "source_ids": [
+        "elements",
+        "mode"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "capricorn",
+      "name": "摩羯",
+      "index": 9,
+      "start_degree": 270,
+      "end_degree_exclusive": 300,
+      "element": "earth",
+      "modality": "cardinal",
+      "traditional_ruler": "saturn",
+      "modern_ruler": "saturn",
+      "support": "規劃、持續",
+      "challenge": "過度僵化",
+      "source_ids": [
+        "elements",
+        "mode"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "aquarius",
+      "name": "水瓶",
+      "index": 10,
+      "start_degree": 300,
+      "end_degree_exclusive": 330,
+      "element": "air",
+      "modality": "fixed",
+      "traditional_ruler": "saturn",
+      "modern_ruler": "uranus",
+      "support": "創新、獨立",
+      "challenge": "忽略情境",
+      "source_ids": [
+        "elements",
+        "mode"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "pisces",
+      "name": "雙魚",
+      "index": 11,
+      "start_degree": 330,
+      "end_degree_exclusive": 360,
+      "element": "water",
+      "modality": "mutable",
+      "traditional_ruler": "jupiter",
+      "modern_ruler": "neptune",
+      "support": "想像、同理",
+      "challenge": "界線模糊",
+      "source_ids": [
+        "elements",
+        "mode"
+      ],
+      "review_status": "draft"
+    }
+  ]
+}
