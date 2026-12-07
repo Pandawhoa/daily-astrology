@@ -1,1 +1,17 @@
-# daily-astrology
+# Daily Astrology｜個人化每日運勢
+
+結合本命星盤、每日行運、占星規則與生成式 AI 的手機優先工具。僅供娛樂與自我探索，非科學預測。
+
+目前版本：0.1.0（規格初稿，尚無可執行程式）。
+
+## 文件
+- [產品需求](docs/01_requirements.md)
+- [核心理論](docs/02_astrology_theory.md)
+- [演算規格](docs/03_calculation_spec.md)
+- [評分模型](docs/04_scoring_model.md)
+- [AI 解讀](docs/05_ai_interpretation.md)
+- [開發路線](docs/06_development_roadmap.md)
+- [參考資料](docs/07_references.md)
+- [協作規範](AGENTS.md)
+
+下一階段：十大行星深度知識庫。公開儲存庫不存放真實個資或金鑰。授權尚待確認。
