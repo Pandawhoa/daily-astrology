@@ -45,5 +45,13 @@ class WebTests(unittest.TestCase):
         self.assertIn('<section class="hero">',html)
         self.assertIn('<details id="technical">',html)
         self.assertNotIn('<details id="technical" open',html)
-        self.assertLess(html.index('今日星語'),html.index('整體助力'))
+        self.assertLess(html.index('今日運勢'),html.index('整體助力'))
         self.assertIn('調整出生資訊或運勢日期',html)
+
+    def test_taiwan_editorial_design(self):
+        html=self.client.post("/",data=self.data).get_data(as_text=True)
+        self.assertIn('class="edition-date"',html)
+        self.assertIn('class="domain-heading"',html)
+        self.assertIn('class="closing"',html)
+        self.assertIn("值得留意",html)
+        self.assertIn('<details id="technical">',html)
