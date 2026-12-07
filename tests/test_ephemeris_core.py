@@ -30,3 +30,22 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(r["mode"],"template")
         self.assertTrue(r["evidence"])
         self.assertEqual(r["ephemeris"],"synthetic-test-only")
+
+    def test_unknown_birth_pipeline(self):
+        r=daily_report(FakeEngine(),date(2000,1,1),"Asia/Taipei",None,None,date(2026,12,7),"Asia/Taipei")
+        self.assertFalse(r["scores"]["birth_time_known"])
+        self.assertTrue(r["astronomical_events"])
+        for e in r["astronomical_events"]:
+            self.assertNotIn(e["natal_id"],("asc","mc"))
+            self.assertIsNone(e["natal_house"])
+            self.assertIsNone(e["transit_house"])
+            self.assertLess(e["strength"],1)
+
+    def test_unstable_natal_moon(self):
+        from src.transit import daily_events
+        from src.ephemeris import BODIES
+        chart={"points":{},"houses":{},"birth_time_known":False,
+               "birth_samples":{b:([0,12] if b=="moon" else [0]) for b in BODIES}}
+        events=daily_events(FakeEngine(),chart,date(2026,12,7),"Asia/Taipei")
+        self.assertFalse(any(e["natal_id"]=="moon" for e in events))
+        self.assertTrue(any(e["natal_id"]=="sun" for e in events))
