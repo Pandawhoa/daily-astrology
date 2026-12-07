@@ -31,3 +31,16 @@ def natal(engine,local_birth,zone,latitude,longitude,fold=None):
     points={b:engine.longitude(b,instant) for b in BODIES}
     points.update(engine.angles(instant,latitude,longitude))
     return {"points":points,"houses":{b:house(v,points["asc"]) for b,v in points.items()},"birth_time_known":True}
+
+def natal_unknown(engine, birth_day, zone):
+    """Sample the entire local birth date; no assumed birth hour or angles."""
+    start,end=day_bounds(birth_day,zone)
+    samples={b:[] for b in BODIES}
+    instant=start
+    while instant<end:
+        for b in BODIES:
+            samples[b].append(engine.longitude(b,instant))
+        instant+=timedelta(minutes=30)
+    for b in BODIES:
+        samples[b].append(engine.longitude(b,end-timedelta(microseconds=1)))
+    return {"points":{},"birth_samples":samples,"houses":{},"birth_time_known":False}
