@@ -19,3 +19,6 @@ https://render.com/docs/blueprint-spec
 https://render.com/docs/infrastructure-as-code
 https://render.com/docs/free
 https://render.com/docs/web-services
+
+## v0.2.4 決策更新（取代前述私人模式預設）
+使用者已同意公開免登入模板模式。Blueprint 將 APP_PRIVATE 改為0，AI_ENABLED 維持0。已存在的 Render 服務若仍要求登入，請到 Environment 確認 APP_PRIVATE=0 並 Save and deploy。APP_PASSWORD 不再需要；可移除。APP_SECRET_KEY 可保留。公開模式不初始化付費 AI，獨立 AI 驗證入口尚未實作；若要啟用 AI 目前僅支援私人模式。公開網站可被他人使用，限流為共用單程序記憶體，重啟重置，並非完整防濫用。使用者出生資料仍傳至 Render 運算，不持久化。
