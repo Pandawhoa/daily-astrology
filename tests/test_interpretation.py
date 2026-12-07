@@ -35,3 +35,19 @@ class InterpretationTests(unittest.TestCase):
         p=fallback(prepare([EVENT]))
         p["scores"]={"overall":100}
         self.assertEqual(generate([EVENT],provider=lambda *_:json.dumps(p))["mode"],"template_fallback")
+
+    def test_domain_ranking(self):
+        events=[EVENT,{"transit_id":"venus","natal_id":"venus","aspect_id":"trine","strength":1,"natal_house":2,"transit_house":2}]
+        c=prepare(events)
+        for d,ids in c["domain_allowed"].items():
+            rows={r["id"]:r for r in c["scores"]["contributions"]}
+            self.assertEqual(ids,sorted(ids,key=lambda k:(-(rows[k]["support"][d]+rows[k]["challenge"][d]),k)))
+        report=fallback(c)
+        self.assertIn("venus.venus.trine",report["domains"]["finance"]["event_ids"])
+        self.assertIn("mars.moon.square",report["caution"]["event_ids"])
+        self.assertEqual(validate(report,c),report)
+
+    def test_actual_contribution_includes_houses(self):
+        a=prepare([dict(EVENT,natal_house=2,transit_house=2)])
+        b=prepare([dict(EVENT,natal_house=10,transit_house=10)])
+        self.assertGreater(a["scores"]["contributions"][0]["support"]["finance"],b["scores"]["contributions"][0]["support"]["finance"])
