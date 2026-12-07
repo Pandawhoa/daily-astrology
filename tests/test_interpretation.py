@@ -51,3 +51,13 @@ class InterpretationTests(unittest.TestCase):
         a=prepare([dict(EVENT,natal_house=2,transit_house=2)])
         b=prepare([dict(EVENT,natal_house=10,transit_house=10)])
         self.assertGreater(a["scores"]["contributions"][0]["support"]["finance"],b["scores"]["contributions"][0]["support"]["finance"])
+
+    def test_plain_language(self):
+        r=generate([EVENT])
+        paragraphs=[v["text"] for v in r["report"]["domains"].values()]
+        self.assertEqual(len(set(paragraphs)),5)
+        for p in paragraphs:
+            self.assertIn("適合：",p)
+            self.assertIn("留意：",p)
+            self.assertNotIn("／",p)
+        self.assertIn("感受",r["report"]["overall"]["text"])
