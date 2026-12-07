@@ -1,14 +1,22 @@
 """Deterministic symbolic scoring; no ephemeris or predictive probability."""
 import json
 import math
+from functools import lru_cache
+from copy import deepcopy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAINS = ("work", "finance", "relationship", "social", "wellbeing")
 
 
-def load(name):
+@lru_cache(maxsize=16)
+def _load_cached(name):
     return json.loads((ROOT / "knowledge_base" / (name + ".json")).read_text(encoding="utf-8"))
+
+
+def load(name):
+    # Return an isolated copy so callers cannot mutate shared rules.
+    return deepcopy(_load_cached(name))
 
 
 def score(events, *, birth_time_known=True):
