@@ -1,0 +1,91 @@
+"""Provider-neutral report generation. Numeric scores and evidence are never AI-owned."""
+import json
+from src.scoring import score, load, DOMAINS
+
+DISCLAIMER = "僅供占星娛樂與自我探索，非科學預測或重大決策依據。"
+PROMPT = """你是臺灣繁體中文占星指南編輯。僅使用輸入的星象規則、分數及生活領域。
+不要自行計算或補造星象，不宣稱必然發生的事件，不提供醫療或投資決策。
+每段含非空文字 text 及 event_ids；只能引用該段允許的識別碼。
+沒有有效依據時只提供一般反思，event_ids 為空。不要重寫分數。
+回傳純 JSON，欄位為 title、overall、domains（五領域）、action、caution、reflection。
+title 為字串，其餘各段為 text 與 event_ids 物件。"""
+
+def prepare(events, *, birth_time_known=True):
+    scores = score(events, birth_time_known=birth_time_known)
+    rules = {r["id"]:r for name in ("transit_rules","angle_rules") for r in load(name)["rules"]}
+    evidence = [rules[k] for k in scores["selected_event_ids"]]
+    # Domain relevance uses the existing planet and angle weights, not a new score.
+    planets = {p["id"]:p["domain_weights"] for p in load("planets")["planets"]}
+    planets.update(load("scoring_config")["angle_domains"])
+    allowed = {d:[r["id"] for r in evidence if max(planets[r["transit_id"]][d],planets[r["natal_id"]][d])>=4] for d in DOMAINS}
+    return {"scores":scores,"evidence":evidence,"domain_allowed":allowed}
+
+def paragraph(text, ids=()):
+    return {"text":text,"event_ids":list(ids)}
+
+def fallback(context):
+    rules = {r["id"]:r for r in context["evidence"]}
+    highlights = context["scores"]["highlights"]
+    if highlights:
+        r = rules[highlights[0]]
+        overall = paragraph("今日可留意"+r["theme"]+"。"+r["interpretation"]+"。",[r["id"]])
+        action = paragraph(r["support"]+"；"+r["natal_action"]+"。",[r["id"]])
+        caution = paragraph(r["challenge"]+"；"+r["aspect_caution"]+"。",[r["id"]])
+        reflection = paragraph("在這個主題中，我有哪些可以自主調整的選擇？",[r["id"]])
+    else:
+        overall = paragraph("目前沒有可用的有效相位資料，可依實際生活安排今日節奏。")
+        action = paragraph("選擇一件可完成的小事。")
+        caution = paragraph("不要將資料不足解讀為壞運。")
+        reflection = paragraph("今天最需要照顧的是什麼？")
+    domains = {}
+    for d in DOMAINS:
+        ids = context["domain_allowed"][d]
+        if ids:
+            r = rules[ids[0]]
+            domains[d] = paragraph(r["theme"]+"："+r["support"]+"；"+r["aspect_caution"]+"。",[r["id"]])
+        else:
+            domains[d] = paragraph("此領域沒有足夠的專屬星象依據，可依實際情況安排。")
+    return {"title":"今日星象指南","overall":overall,"domains":domains,"action":action,"caution":caution,"reflection":reflection}
+
+def validate(report, context):
+    fields = {"title","overall","domains","action","caution","reflection"}
+    if not isinstance(report,dict) or set(report)!=fields:
+        raise ValueError("invalid report fields")
+    if not isinstance(report["title"],str) or not 1<=len(report["title"].strip())<=60:
+        raise ValueError("invalid title")
+    all_ids = set(context["scores"]["selected_event_ids"])
+    def check(p, allowed):
+        if not isinstance(p,dict) or set(p)!={"text","event_ids"}:
+            raise ValueError("invalid paragraph")
+        if not isinstance(p["text"],str) or not 1<=len(p["text"].strip())<=500:
+            raise ValueError("invalid text")
+        ids=p["event_ids"]
+        if not isinstance(ids,list) or any(not isinstance(i,str) for i in ids) or len(ids)!=len(set(ids)) or not set(ids)<=set(allowed):
+            raise ValueError("invalid evidence IDs")
+        if allowed and not ids:
+            raise ValueError("missing evidence")
+    for k in ("overall","action","caution","reflection"):
+        check(report[k],all_ids)
+    if not isinstance(report["domains"],dict) or set(report["domains"])!=set(DOMAINS):
+        raise ValueError("invalid domains")
+    for d in DOMAINS:
+        check(report["domains"][d],context["domain_allowed"][d])
+    return report
+
+def generate(events, *, birth_time_known=True, provider=None):
+    context = prepare(events,birth_time_known=birth_time_known)
+    mode = "template"
+    if provider is not None and context["evidence"]:
+        try:
+            raw = provider(PROMPT,json.dumps(context,ensure_ascii=False))
+            report = validate(json.loads(raw),context)
+            mode = "ai_unreviewed"
+        except Exception:
+            report = fallback(context)
+            mode = "template_fallback"
+    else:
+        report = fallback(context)
+    validate(report,context)
+    return {"report":report,"scores":context["scores"],"evidence":context["evidence"],
+            "mode":mode,"disclaimer":DISCLAIMER,
+            "limitations":[] if birth_time_known else ["出生時間未知，已排除不可靠的宮位及角點資訊。"]}
