@@ -17,3 +17,6 @@ HTTPS、存取驗證、CSRF/請求大小與頻率限制、服務端金鑰、無�
 - https://render.com/docs/free
 - https://render.com/hosting/flask
 - https://docs.railway.com/pricing/plans
+
+## 決策確認
+使用者已同意 Render Free 私人測試及預留 OpenAI API、預設關閉；先完成安全與部署準備。見 docs/13_render_deployment.md。尚未授權任何付費服務。
