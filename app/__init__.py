@@ -15,7 +15,7 @@ def create_app(engine_factory=AstronomyEngine):
     app=Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"]=8192
     install(app)
-    provider=configured_provider()
+    provider=configured_provider() if app.config['PRIVATE_MODE'] else None
     @app.get('/health')
     def health():
         return 'ok'
