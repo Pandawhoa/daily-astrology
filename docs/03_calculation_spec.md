@@ -11,3 +11,9 @@ Swiss Ephemeris 候選；正式使用前確認授權。輸入歷史時區與出�
 未知出生時間：不假造中午星盤為精確結果；計算可能時間區間，排除不穩定的相位、星座及所有宮位、ASC/MC。
 ## 驗證
 跨零測試 T=359,N=1 得 D=2；T=315,N=195 得 D=120、S=1；容許度邊界 S=0。另測日光節約時間、逆行、多次精確相位及未知時間。尚未執行測試。
+
+## v0.1.6 星曆原型
+Astronomy Engine（MIT）為可替換候選，官方文件：https://github.com/cosinekitty/astronomy/blob/master/source/python/README.md；Swiss Ephemeris 授權：https://www.astro.com/swisseph/swephinfo_e.htm。尚未決定正式依賴或本專案授權。
+原型以 GeoVector + Ecliptic 取得真黃道日期座標；以局部地平面及子午面與黃道交線求 ASC/MC，暫限緯度±66°。速度採前後30分鐘差分。時區使用 zoneinfo，拒絕不存在或未指定 fold 的歧義時間。
+每日 UTC 區間逐小時取樣，保留最大強度，尚未做精確求根、入出相及逆行事件整合。已知出生時間可串接本命、行運、評分與模板報告；未知時間的星曆區間推算尚未實作。輸入城市轉經緯度功能尚未實作，須手動給定。
+新增四項合成星曆測試，尚未執行。未安裝或實測 Astronomy Engine，未完成外部星曆精度比對，不可視為正式可用引擎。
