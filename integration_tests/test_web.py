@@ -55,3 +55,18 @@ class WebTests(unittest.TestCase):
         self.assertIn('class="closing"',html)
         self.assertIn("值得留意",html)
         self.assertIn('<details id="technical">',html)
+
+    def test_uploaded_art(self):
+        home=self.client.get("/")
+        self.assertIn("img-src 'self'",home.headers["Content-Security-Policy"])
+        self.assertIn(b'/static/art/input-hero.webp',home.data)
+        report=self.client.post("/",data=self.data)
+        self.assertIn(b'/static/art/report-hero.webp',report.data)
+        for name in ("report-hero","input-hero","paper","paper-accent","work","finance","relationship","social","wellbeing"):
+            with self.subTest(name=name):
+                asset=self.client.get("/static/art/"+name+".webp")
+                self.assertEqual(asset.status_code,200)
+                self.assertEqual(asset.mimetype,"image/webp")
+                self.assertEqual(asset.data[:4],b"RIFF")
+                self.assertEqual(asset.data[8:12],b"WEBP")
+                asset.close()
